@@ -1,0 +1,1970 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMS · PT Indoguna Utama</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+      /* ===== INDOGUNA BRANDING ===== */
+      :root {
+        --indoguna-red: #c8102e;
+        --indoguna-red-dark: #a00d24;
+        --indoguna-red-light: #e8d0d4;
+        --indoguna-white: #ffffff;
+        --indoguna-gray: #f5f6fa;
+        --indoguna-gray-dark: #6b7280;
+        --indoguna-gray-border: #e5e7eb;
+        --sidebar-width: 260px;
+        --header-height: 60px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: var(--indoguna-gray);
+        overflow-x: hidden;
+      }
+
+      /* ===== SIDEBAR ===== */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        background: var(--indoguna-white);
+        border-right: 1px solid var(--indoguna-gray-border);
+        z-index: 1050;
+        transition:
+          transform 0.3s ease,
+          width 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-shadow: 2px 0 12px rgba(0, 0, 0, 0.04);
+      }
+
+      .sidebar-brand {
+        display: flex;
+        align-items: center;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--indoguna-gray-border);
+        gap: 12px;
+        min-height: var(--header-height);
+        flex-shrink: 0;
+      }
+
+      .sidebar-brand .brand-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--indoguna-red);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .sidebar-brand .brand-text {
+        font-weight: 700;
+        font-size: 16px;
+        color: #1f2937;
+        letter-spacing: -0.3px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .sidebar-brand .brand-text small {
+        display: block;
+        font-weight: 400;
+        font-size: 11px;
+        color: var(--indoguna-gray-dark);
+        letter-spacing: 0.3px;
+      }
+
+      .sidebar-menu {
+        padding: 16px 12px;
+        flex: 1;
+      }
+
+      .sidebar-menu .menu-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--indoguna-gray-dark);
+        padding: 8px 12px 4px;
+        opacity: 0.6;
+      }
+
+      .sidebar-menu .nav-item {
+        margin-bottom: 2px;
+      }
+
+      .sidebar-menu .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: #4b5563;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        position: relative;
+      }
+
+      .sidebar-menu .nav-link i,
+      .sidebar-menu .nav-link .bi {
+        width: 20px;
+        text-align: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        color: #9ca3af;
+        transition: color 0.2s;
+      }
+
+      .sidebar-menu .nav-link:hover {
+        background: var(--indoguna-gray);
+        color: #1f2937;
+      }
+      .sidebar-menu .nav-link:hover i {
+        color: var(--indoguna-red);
+      }
+
+      .sidebar-menu .nav-link.active {
+        background: var(--indoguna-red);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(200, 16, 46, 0.25);
+      }
+      .sidebar-menu .nav-link.active i {
+        color: #fff;
+      }
+
+      .sidebar-menu .nav-link .badge-soft {
+        margin-left: auto;
+        background: var(--indoguna-red-light);
+        color: var(--indoguna-red);
+        font-size: 11px;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      .sidebar-menu .nav-link.active .badge-soft {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+
+      /* ===== SIDEBAR COLLAPSE TOGGLE ===== */
+      .sidebar-toggle {
+        display: none;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 1060;
+        background: var(--indoguna-white);
+        border: 1px solid var(--indoguna-gray-border);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 20px;
+        color: #1f2937;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        transition: all 0.2s;
+      }
+      .sidebar-toggle:hover {
+        background: var(--indoguna-gray);
+      }
+
+      /* ===== MAIN CONTENT ===== */
+      .main-content {
+        margin-left: var(--sidebar-width);
+        transition: margin-left 0.3s ease;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ===== HEADER ===== */
+      .top-header {
+        background: var(--indoguna-white);
+        padding: 12px 28px;
+        border-bottom: 1px solid var(--indoguna-gray-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: var(--header-height);
+        position: sticky;
+        top: 0;
+        z-index: 1040;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      .top-header .page-title h5 {
+        font-weight: 700;
+        color: #1f2937;
+        margin: 0;
+        font-size: 18px;
+      }
+      .top-header .page-title small {
+        font-size: 13px;
+        color: var(--indoguna-gray-dark);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .header-actions .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .header-actions .user-info .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--indoguna-red);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .header-actions .user-info .user-name {
+        font-weight: 600;
+        font-size: 14px;
+        color: #1f2937;
+      }
+      .header-actions .user-info .user-role {
+        font-size: 12px;
+        color: var(--indoguna-gray-dark);
+      }
+
+      .header-actions .notification-bell {
+        position: relative;
+        cursor: pointer;
+        font-size: 20px;
+        color: #6b7280;
+        transition: color 0.2s;
+      }
+      .header-actions .notification-bell:hover {
+        color: var(--indoguna-red);
+      }
+      .header-actions .notification-bell .dot {
+        position: absolute;
+        top: -4px;
+        right: -6px;
+        width: 18px;
+        height: 18px;
+        background: var(--indoguna-red);
+        border-radius: 50%;
+        font-size: 10px;
+        font-weight: 700;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+      }
+
+      /* ===== STAT CARDS (dashboard) ===== */
+      .stat-card {
+        background: var(--indoguna-white);
+        border-radius: 16px;
+        padding: 20px 24px;
+        border: 1px solid var(--indoguna-gray-border);
+        transition: all 0.25s ease;
+        height: 100%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+      .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        border-color: #d1d5db;
+      }
+      .stat-card .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+      .stat-card .stat-icon.red {
+        background: #fee2e2;
+        color: var(--indoguna-red);
+      }
+      .stat-card .stat-icon.green {
+        background: #d1fae5;
+        color: #059669;
+      }
+      .stat-card .stat-icon.blue {
+        background: #dbeafe;
+        color: #2563eb;
+      }
+      .stat-card .stat-icon.purple {
+        background: #ede9fe;
+        color: #7c3aed;
+      }
+      .stat-card .stat-number {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1f2937;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+      }
+      .stat-card .stat-label {
+        font-size: 14px;
+        color: var(--indoguna-gray-dark);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .stat-card .stat-change {
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 12px;
+        border-radius: 20px;
+        background: #ecfdf5;
+        color: #065f46;
+      }
+      .stat-card .stat-change.down {
+        background: #fef2f2;
+        color: #991b1b;
+      }
+
+      /* ===== TABLES ===== */
+      .card-table {
+        background: var(--indoguna-white);
+        border-radius: 16px;
+        border: 1px solid var(--indoguna-gray-border);
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+      .card-table .card-header {
+        background: transparent;
+        border-bottom: 1px solid var(--indoguna-gray-border);
+        padding: 16px 24px;
+        font-weight: 600;
+        font-size: 15px;
+        color: #1f2937;
+      }
+      .card-table .card-body {
+        padding: 0;
+      }
+      .card-table table {
+        margin: 0;
+        font-size: 14px;
+      }
+      .card-table table th {
+        background: var(--indoguna-gray);
+        font-weight: 600;
+        color: #4b5563;
+        border-bottom: 1px solid var(--indoguna-gray-border);
+        padding: 12px 16px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      .card-table table td {
+        padding: 12px 16px;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--indoguna-gray-border);
+        color: #374151;
+      }
+      .card-table table tr:last-child td {
+        border-bottom: none;
+      }
+      .card-table table .badge-stock {
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+      }
+      .badge-stock.danger {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .badge-stock.warning {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .badge-stock.success {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .row-low-stock {
+        background: #fef2f2 !important;
+        border-left: 4px solid var(--indoguna-red);
+      }
+      .row-low-stock td:first-child {
+        padding-left: 12px;
+      }
+
+      /* ===== CHARTS ===== */
+      .chart-container {
+        background: var(--indoguna-white);
+        border-radius: 16px;
+        border: 1px solid var(--indoguna-gray-border);
+        padding: 20px 20px 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        height: 100%;
+      }
+      .chart-container .chart-title {
+        font-weight: 600;
+        font-size: 15px;
+        color: #1f2937;
+        margin-bottom: 12px;
+      }
+
+      /* ===== TOAST ===== */
+      .toast-container-custom {
+        position: fixed;
+        top: 80px;
+        right: 24px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 380px;
+      }
+      .toast-custom {
+        background: #fff;
+        border-radius: 12px;
+        padding: 14px 20px;
+        border-left: 5px solid var(--indoguna-red);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        animation: slideInRight 0.35s ease;
+        border: 1px solid var(--indoguna-gray-border);
+      }
+      .toast-custom.success {
+        border-left-color: #059669;
+      }
+      .toast-custom .toast-icon {
+        font-size: 22px;
+        color: var(--indoguna-red);
+      }
+      .toast-custom.success .toast-icon {
+        color: #059669;
+      }
+      .toast-custom .toast-msg {
+        flex: 1;
+        font-weight: 500;
+        color: #1f2937;
+        font-size: 14px;
+      }
+      .toast-custom .toast-close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        color: #9ca3af;
+        cursor: pointer;
+        padding: 0 4px;
+      }
+      .toast-custom .toast-close:hover {
+        color: #4b5563;
+      }
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 991.98px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: var(--sidebar-width);
+        }
+        .sidebar.show {
+          transform: translateX(0);
+        }
+        .sidebar-toggle {
+          display: block;
+        }
+        .main-content {
+          margin-left: 0;
+        }
+        .top-header {
+          padding: 12px 16px;
+        }
+        .top-header .page-title h5 {
+          font-size: 16px;
+        }
+        .header-actions .user-info .user-detail {
+          display: none;
+        }
+        .stat-card .stat-number {
+          font-size: 22px;
+        }
+        .toast-container-custom {
+          right: 12px;
+          left: 12px;
+          max-width: 100%;
+          top: 70px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .stat-card {
+          padding: 16px;
+        }
+        .stat-card .stat-number {
+          font-size: 20px;
+        }
+        .card-table table {
+          font-size: 13px;
+        }
+        .card-table table th,
+        .card-table table td {
+          padding: 8px 12px;
+        }
+        .top-header .page-title small {
+          display: none;
+        }
+        .header-actions .notification-bell .dot {
+          width: 16px;
+          height: 16px;
+          font-size: 9px;
+          top: -3px;
+          right: -4px;
+        }
+      }
+
+      /* ===== SCROLLBAR ===== */
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d1d5db;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #b0b4ba;
+      }
+
+      /* ===== LOADING SPINNER ===== */
+      .spinner-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(3px);
+        z-index: 9998;
+        align-items: center;
+        justify-content: center;
+      }
+      .spinner-overlay.show {
+        display: flex;
+      }
+      .spinner-overlay .spinner-border {
+        width: 3rem;
+        height: 3rem;
+        color: var(--indoguna-red);
+      }
+
+      .skeleton {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 6px;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      .text-indoguna-red {
+        color: var(--indoguna-red);
+      }
+      .bg-indoguna-red {
+        background-color: var(--indoguna-red);
+      }
+      .border-indoguna-red {
+        border-color: var(--indoguna-red);
+      }
+      .fw-600 {
+        font-weight: 600;
+      }
+
+      /* Action buttons */
+      .btn-action-sm {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+      }
+      .btn-action-sm:hover {
+        transform: scale(1.05);
+      }
+      .btn-edit-category {
+        background: #eff6ff;
+        color: #2563eb;
+        border-color: #bfdbfe;
+      }
+      .btn-edit-category:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .btn-delete-category {
+        background: #fef2f2;
+        color: #dc2626;
+        border-color: #fecaca;
+      }
+      .btn-delete-category:hover {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+
+      .category-search-box {
+        max-width: 300px;
+      }
+
+      .pagination-custom .page-item.active .page-link {
+        background-color: var(--indoguna-red);
+        border-color: var(--indoguna-red);
+        color: #fff;
+      }
+      .pagination-custom .page-link {
+        color: var(--indoguna-red);
+      }
+      .pagination-custom .page-link:hover {
+        color: var(--indoguna-red-dark);
+      }
+
+      .modal-header.bg-indoguna-red {
+        background-color: var(--indoguna-red);
+        color: #fff;
+      }
+      .modal-header.bg-indoguna-red .btn-close {
+        filter: brightness(0) invert(1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div class="spinner-overlay" id="globalSpinner">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container-custom" id="toastContainer"></div>
+
+    <!-- ===== SIDEBAR TOGGLE (mobile) ===== -->
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">I</div>
+        <div class="brand-text">
+          IMS Indoguna
+          <small>Inventory Management</small>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <div class="menu-label">Navigasi</div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="dashboard"> <i class="bi bi-grid-1x2-fill"></i> Dashboard </a>
+        </div>
+        <div class="menu-label mt-3">Master Data</div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="products"> <i class="bi bi-box-seam"></i> Produk </a>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link active" data-page="categories"> <i class="bi bi-tags"></i> Kategori </a>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="suppliers"> <i class="bi bi-truck"></i> Pemasok </a>
+        </div>
+        <div class="menu-label mt-3">Transaksi</div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="stock-in">
+            <i class="bi bi-arrow-down-circle"></i> Barang Masuk
+            <span class="badge-soft">+</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="stock-out">
+            <i class="bi bi-arrow-up-circle"></i> Barang Keluar
+            <span class="badge-soft">-</span>
+          </a>
+        </div>
+        <div class="menu-label mt-3">Laporan</div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="reports"> <i class="bi bi-file-earmark-text"></i> Laporan Mutasi </a>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="stock-report"> <i class="bi bi-clipboard-data"></i> Rekap Stok </a>
+        </div>
+        <div class="menu-label mt-3">Sistem</div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="users">
+            <i class="bi bi-people"></i> Pengguna
+            <span class="badge-soft">Admin</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-page="settings"> <i class="bi bi-gear"></i> Pengaturan </a>
+        </div>
+        <hr class="my-3" style="border-color: var(--indoguna-gray-border)" />
+        <div class="nav-item">
+          <a href="#" class="nav-link" id="logoutBtn" style="color: #dc2626"> <i class="bi bi-box-arrow-right" style="color: #dc2626"></i> Keluar </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content" id="mainContent">
+      <!-- ===== TOP HEADER ===== -->
+      <header class="top-header">
+        <div class="page-title">
+          <h5 id="pageTitle">Dashboard</h5>
+          <small id="pageSubtitle">Ringkasan stok dan aktivitas hari ini</small>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell" id="notificationBell" title="Notifikasi Low Stock">
+            <i class="bi bi-bell-fill"></i>
+            <span class="dot" id="notifCount">3</span>
+          </div>
+          <div class="user-info">
+            <div class="avatar">AD</div>
+            <div class="user-detail">
+              <div class="user-name">Admin IMS</div>
+              <div class="user-role">Administrator</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== PAGE CONTENT ===== -->
+      <div class="container-fluid p-3 p-lg-4" id="pageContent">
+        <!-- ===== DASHBOARD VIEW ===== -->
+        <div id="view-dashboard">
+          <div class="row g-3 g-lg-4 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon red"><i class="bi bi-boxes"></i></div>
+                <div class="stat-number" id="totalItems">—</div>
+                <div class="stat-label">Total Item Produk</div>
+                <div class="stat-change"><i class="bi bi-arrow-up-short"></i> 12% bulan lalu</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon green"><i class="bi bi-currency-dollar"></i></div>
+                <div class="stat-number" id="totalValue">—</div>
+                <div class="stat-label">Total Nilai Stok</div>
+                <div class="stat-change"><i class="bi bi-arrow-up-short"></i> 8.2% bulan lalu</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon blue"><i class="bi bi-arrow-left-right"></i></div>
+                <div class="stat-number" id="todayTrans">—</div>
+                <div class="stat-label">Transaksi Hari Ini</div>
+                <div class="stat-change"><i class="bi bi-arrow-up-short"></i> 4 transaksi terakhir</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon purple"><i class="bi bi-exclamation-triangle"></i></div>
+                <div class="stat-number" id="lowStockCount">—</div>
+                <div class="stat-label">Stok Menipis</div>
+                <div class="stat-change down"><i class="bi bi-arrow-down-short"></i> Perlu restock</div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3 g-lg-4 mb-4">
+            <div class="col-lg-6">
+              <div class="card-table">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Peringatan Stok Menipis</span>
+                  <span class="badge bg-danger" id="lowStockBadge">0</span>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-hover" id="lowStockTable">
+                      <thead>
+                        <tr>
+                          <th>Kode</th>
+                          <th>Nama Barang</th>
+                          <th>Stok</th>
+                          <th>Minimal</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="lowStockBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="chart-container">
+                <div class="chart-title"><i class="bi bi-bar-chart-fill me-2 text-indoguna-red"></i>10 Barang Paling Aktif (Minggu Ini)</div>
+                <canvas id="topItemsChart" height="220"></canvas>
+                <div class="mt-2 text-center text-muted small">
+                  <span class="me-3"><span class="badge bg-success me-1">●</span> Masuk</span>
+                  <span><span class="badge bg-danger me-1">●</span> Keluar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3 g-lg-4">
+            <div class="col-12">
+              <div class="card-table">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-clock-history me-2"></i>Transaksi Terakhir</span>
+                  <span class="text-muted small">5 entri terbaru</span>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-hover" id="recentTransTable">
+                      <thead>
+                        <tr>
+                          <th>No. Transaksi</th>
+                          <th>Tanggal</th>
+                          <th>Jenis</th>
+                          <th>Barang</th>
+                          <th>Jumlah</th>
+                          <th>User</th>
+                        </tr>
+                      </thead>
+                      <tbody id="recentTransBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== PRODUCTS VIEW ===== -->
+        <div id="view-products" class="d-none">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-primary" id="btnAddProduct"><i class="bi bi-plus-circle me-1"></i> Tambah Produk</button>
+              <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-filter me-1"></i> Filter Kategori</button>
+                <ul class="dropdown-menu" id="filterCategoryList" aria-labelledby="filterDropdown">
+                  <li><a class="dropdown-item active" data-filter="all">Semua</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <input type="text" class="form-control product-search-box" id="searchProduct" placeholder="Cari nama atau kode..." />
+              <button class="btn btn-outline-secondary" id="btnClearSearch"><i class="bi bi-x-circle"></i></button>
+            </div>
+          </div>
+          <div class="card-table">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-box-seam me-2"></i>Daftar Produk</span>
+              <span class="text-muted small" id="productCountInfo">0 item</span>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover" id="productTable">
+                  <thead>
+                    <tr>
+                      <th>Kode</th>
+                      <th>Nama Barang</th>
+                      <th>Kategori</th>
+                      <th>Satuan</th>
+                      <th>Stok</th>
+                      <th>Harga</th>
+                      <th>Stok Min</th>
+                      <th style="width: 120px">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productTableBody"></tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted small" id="paginationInfo">Menampilkan 1-10 dari 0</span>
+                <nav><ul class="pagination pagination-custom mb-0" id="paginationControls"></ul></nav>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CATEGORIES VIEW ===== -->
+        <div id="view-categories" class="d-none">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <button class="btn btn-primary" id="btnAddCategory"><i class="bi bi-plus-circle me-1"></i> Tambah Kategori</button>
+            <div class="d-flex gap-2">
+              <input type="text" class="form-control category-search-box" id="searchCategory" placeholder="Cari nama kategori..." />
+              <button class="btn btn-outline-secondary" id="btnClearCategorySearch"><i class="bi bi-x-circle"></i></button>
+            </div>
+          </div>
+          <div class="card-table">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-tags me-2"></i>Daftar Kategori</span>
+              <span class="text-muted small" id="categoryCountInfo">0 item</span>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover" id="categoryTable">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nama Kategori</th>
+                      <th>Jumlah Produk</th>
+                      <th style="width: 120px">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="categoryTableBody"></tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="text-muted small" id="categoryPaginationInfo">Menampilkan 1-10 dari 0</span>
+                <nav><ul class="pagination pagination-custom mb-0" id="categoryPaginationControls"></ul></nav>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== OTHER VIEWS ===== -->
+        <div id="view-suppliers" class="d-none"><div class="alert alert-secondary">Halaman Pemasok (Mockup)</div></div>
+        <div id="view-stock-in" class="d-none">
+          <div class="alert alert-success d-flex align-items-center gap-3">
+            <i class="bi bi-arrow-down-circle fs-3"></i>
+            <div>
+              <h5 class="mb-1">Form Barang Masuk</h5>
+              <p class="mb-0 text-muted">Simulasi: klik tombol di bawah untuk menambah stok.</p>
+            </div>
+          </div>
+          <button class="btn btn-success" id="simulateStockIn"><i class="bi bi-plus-circle me-2"></i>Simulasi Barang Masuk (+5 KG)</button>
+          <div class="mt-3 text-muted small">* Hanya simulasi untuk demo dashboard.</div>
+        </div>
+        <div id="view-stock-out" class="d-none">
+          <div class="alert alert-danger d-flex align-items-center gap-3">
+            <i class="bi bi-arrow-up-circle fs-3"></i>
+            <div>
+              <h5 class="mb-1">Form Barang Keluar</h5>
+              <p class="mb-0 text-muted">Simulasi: klik tombol di bawah untuk mengurangi stok.</p>
+            </div>
+          </div>
+          <button class="btn btn-danger" id="simulateStockOut"><i class="bi bi-dash-circle me-2"></i>Simulasi Barang Keluar (-2 KG)</button>
+          <div class="mt-3 text-muted small">* Validasi stok negatif diterapkan.</div>
+        </div>
+        <div id="view-reports" class="d-none"><div class="alert alert-secondary">Laporan Mutasi (Mockup)</div></div>
+        <div id="view-stock-report" class="d-none"><div class="alert alert-secondary">Rekap Stok (Mockup)</div></div>
+        <div id="view-users" class="d-none"><div class="alert alert-secondary">Manajemen Pengguna (Mockup)</div></div>
+        <div id="view-settings" class="d-none"><div class="alert alert-secondary">Pengaturan (Mockup)</div></div>
+      </div>
+      <!-- /container-fluid -->
+
+      <!-- ===== FOOTER ===== -->
+      <footer class="text-center text-muted py-3 border-top mt-auto" style="background: var(--indoguna-white); font-size: 13px; border-color: var(--indoguna-gray-border) !important">
+        &copy; 2026 PT Indoguna Utama · Inventory Management System v1.0
+      </footer>
+    </div>
+    <!-- /main-content -->
+
+    <!-- ===== PRODUCT MODAL ===== -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-indoguna-red">
+            <h5 class="modal-title" id="productModalLabel"><i class="bi bi-box-seam me-2"></i>Tambah Produk</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="productForm" novalidate>
+              <input type="hidden" id="editProductId" value="" />
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="productCode" class="form-label fw-semibold">Kode Barang <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="productCode" placeholder="ITEM-XXXXX" required />
+                  <div class="invalid-feedback">Kode barang wajib diisi dan harus unik.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="productName" class="form-label fw-semibold">Nama Barang <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="productName" placeholder="Nama produk" required />
+                  <div class="invalid-feedback">Nama barang wajib diisi.</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="productCategory" class="form-label fw-semibold">Kategori <span class="text-danger">*</span></label>
+                  <select class="form-select" id="productCategory" required>
+                    <option value="">Pilih Kategori</option>
+                  </select>
+                  <div class="invalid-feedback">Pilih kategori.</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="productUnit" class="form-label fw-semibold">Satuan <span class="text-danger">*</span></label>
+                  <select class="form-select" id="productUnit" required>
+                    <option value="">Pilih Satuan</option>
+                    <option value="KG">KG</option>
+                    <option value="Box">Box</option>
+                    <option value="Pack">Pack</option>
+                    <option value="Pcs">Pcs</option>
+                  </select>
+                  <div class="invalid-feedback">Pilih satuan.</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="productPrice" class="form-label fw-semibold">Harga Satuan (Rp)</label>
+                  <input type="number" class="form-control" id="productPrice" placeholder="0" min="0" step="1000" />
+                </div>
+                <div class="col-md-6">
+                  <label for="productMinStock" class="form-label fw-semibold">Stok Minimum <span class="text-danger">*</span></label>
+                  <input type="number" class="form-control" id="productMinStock" placeholder="0" min="0" required />
+                  <div class="invalid-feedback">Stok minimum harus diisi.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Stok Saat Ini</label>
+                  <input type="text" class="form-control" id="productCurrentStock" disabled value="0" />
+                  <small class="text-muted">Stok awal akan diatur 0, diubah via transaksi.</small>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" id="saveProductBtn"><i class="bi bi-save me-1"></i>Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CATEGORY MODAL ===== -->
+    <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-indoguna-red">
+            <h5 class="modal-title" id="categoryModalLabel"><i class="bi bi-tag me-2"></i>Tambah Kategori</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="categoryForm" novalidate>
+              <input type="hidden" id="editCategoryId" value="" />
+              <div class="mb-3">
+                <label for="categoryName" class="form-label fw-semibold">Nama Kategori <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="categoryName" placeholder="Contoh: Beef" required />
+                <div class="invalid-feedback">Nama kategori wajib diisi dan harus unik.</div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" id="saveCategoryBtn"><i class="bi bi-save me-1"></i>Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DELETE CONFIRM MODAL ===== -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-danger text-white">
+            <h6 class="modal-title"><i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus</h6>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p>Yakin ingin menghapus <strong id="deleteItemName"></strong>?</p>
+            <p class="text-muted small" id="deleteWarning"></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn"><i class="bi bi-trash me-1"></i>Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      $(function () {
+        // ============================================================
+        //  1. MOCK DATA
+        // ============================================================
+        // Categories
+        let categories = [
+          { id: 1, name: "Beef" },
+          { id: 2, name: "Chicken" },
+          { id: 3, name: "Lamb" },
+          { id: 4, name: "Seafood" },
+        ];
+
+        // Products (menggunakan category name sebagai string)
+        let products = [
+          { id: 1, code: "ITEM-001", name: "Beef Tenderloin", category: "Beef", unit: "KG", stock: 42, minStock: 20, price: 185000 },
+          { id: 2, code: "ITEM-002", name: "Chicken Breast Fillet", category: "Chicken", unit: "KG", stock: 18, minStock: 25, price: 72000 },
+          { id: 3, code: "ITEM-003", name: "Lamb Rack", category: "Lamb", unit: "KG", stock: 12, minStock: 15, price: 210000 },
+          { id: 4, code: "ITEM-004", name: "Salmon Fillet", category: "Seafood", unit: "KG", stock: 8, minStock: 10, price: 165000 },
+          { id: 5, code: "ITEM-005", name: "Wagyu Striploin", category: "Beef", unit: "KG", stock: 5, minStock: 8, price: 420000 },
+          { id: 6, code: "ITEM-006", name: "Chicken Drumstick", category: "Chicken", unit: "KG", stock: 35, minStock: 30, price: 48000 },
+          { id: 7, code: "ITEM-007", name: "Lamb Chop", category: "Lamb", unit: "KG", stock: 22, minStock: 20, price: 195000 },
+          { id: 8, code: "ITEM-008", name: "Tuna Steak", category: "Seafood", unit: "KG", stock: 14, minStock: 12, price: 145000 },
+          { id: 9, code: "ITEM-009", name: "Beef Short Rib", category: "Beef", unit: "KG", stock: 9, minStock: 15, price: 155000 },
+          { id: 10, code: "ITEM-010", name: "Chicken Wing", category: "Chicken", unit: "KG", stock: 28, minStock: 30, price: 38000 },
+        ];
+
+        let recentTransactions = [
+          { id: "TRX-001", date: "2026-06-23 09:15", type: "Masuk", item: "Beef Tenderloin", qty: 15, user: "Staff Gudang" },
+          { id: "TRX-002", date: "2026-06-23 10:30", type: "Keluar", item: "Chicken Breast Fillet", qty: 8, user: "Staff Gudang" },
+          { id: "TRX-003", date: "2026-06-22 14:20", type: "Masuk", item: "Salmon Fillet", qty: 12, user: "Staff Gudang" },
+          { id: "TRX-004", date: "2026-06-22 11:05", type: "Keluar", item: "Lamb Rack", qty: 4, user: "Manajer" },
+          { id: "TRX-005", date: "2026-06-21 16:45", type: "Masuk", item: "Wagyu Striploin", qty: 6, user: "Staff Gudang" },
+        ];
+
+        // ============================================================
+        //  2. HELPERS
+        // ============================================================
+        function formatCurrency(val) {
+          return "Rp " + Number(val).toLocaleString("id-ID");
+        }
+
+        function formatDate(dateStr) {
+          const d = new Date(dateStr);
+          return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        }
+
+        function getStockStatus(stock, minStock) {
+          if (stock <= 0) return { label: "Habis", class: "danger" };
+          if (stock < minStock) return { label: "Menipis", class: "danger" };
+          if (stock <= minStock * 1.2) return { label: "Hampir Habis", class: "warning" };
+          return { label: "Aman", class: "success" };
+        }
+
+        function generateProductId() {
+          const max = products.reduce((max, p) => Math.max(max, p.id), 0);
+          return max + 1;
+        }
+
+        function generateProductCode() {
+          const count = products.length + 1;
+          return "ITEM-" + String(count).padStart(5, "0");
+        }
+
+        function generateCategoryId() {
+          const max = categories.reduce((max, c) => Math.max(max, c.id), 0);
+          return max + 1;
+        }
+
+        function getCategoryCount(categoryName) {
+          return products.filter((p) => p.category === categoryName).length;
+        }
+
+        // ============================================================
+        //  3. TOAST & SPINNER
+        // ============================================================
+        function showToast(message, type) {
+          type = type || "info";
+          const iconMap = {
+            success: "bi-check-circle-fill",
+            danger: "bi-x-circle-fill",
+            info: "bi-info-circle-fill",
+          };
+          const icon = iconMap[type] || iconMap.info;
+          const container = $("#toastContainer");
+          const toast = $(`
+                    <div class="toast-custom ${type}">
+                        <div class="toast-icon"><i class="bi ${icon}"></i></div>
+                        <div class="toast-msg">${message}</div>
+                        <button class="toast-close"><i class="bi bi-x-lg"></i></button>
+                    </div>
+                `);
+          container.append(toast);
+          setTimeout(function () {
+            toast.fadeOut(300, function () {
+              $(this).remove();
+            });
+          }, 4500);
+          toast.find(".toast-close").on("click", function () {
+            toast.fadeOut(200, function () {
+              $(this).remove();
+            });
+          });
+        }
+
+        function showSpinner() {
+          $("#globalSpinner").addClass("show");
+        }
+
+        function hideSpinner() {
+          $("#globalSpinner").removeClass("show");
+        }
+
+        // ============================================================
+        //  4. DASHBOARD RENDER
+        // ============================================================
+        function renderDashboard() {
+          showSpinner();
+          setTimeout(function () {
+            const totalItems = products.length;
+            const totalValue = products.reduce((sum, p) => sum + p.stock * p.price, 0);
+            const lowStockItems = products.filter((p) => p.stock < p.minStock);
+            const todayTrans = recentTransactions.filter((t) => {
+              const today = new Date().toISOString().slice(0, 10);
+              return t.date.startsWith(today);
+            });
+
+            $("#totalItems").text(totalItems);
+            $("#totalValue").text(formatCurrency(totalValue));
+            $("#todayTrans").text(todayTrans.length);
+            $("#lowStockCount").text(lowStockItems.length);
+            $("#lowStockBadge").text(lowStockItems.length);
+
+            const tbody = $("#lowStockBody");
+            tbody.empty();
+            if (lowStockItems.length === 0) {
+              tbody.html('<tr><td colspan="5" class="text-center text-muted py-3">✨ Semua stok aman, tidak ada peringatan.</td></tr>');
+            } else {
+              lowStockItems.forEach((p) => {
+                const status = getStockStatus(p.stock, p.minStock);
+                tbody.append(`
+                                <tr class="row-low-stock">
+                                    <td><span class="fw-semibold">${p.code}</span></td>
+                                    <td>${p.name}</td>
+                                    <td><strong>${p.stock}</strong> ${p.unit}</td>
+                                    <td>${p.minStock} ${p.unit}</td>
+                                    <td><span class="badge-stock ${status.class}">${status.label}</span></td>
+                                </tr>
+                            `);
+              });
+            }
+
+            const rtbody = $("#recentTransBody");
+            rtbody.empty();
+            const display = recentTransactions.slice(0, 5);
+            display.forEach((t) => {
+              const badgeType = t.type === "Masuk" ? '<span class="badge bg-success">Masuk</span>' : '<span class="badge bg-danger">Keluar</span>';
+              rtbody.append(`
+                            <tr>
+                                <td><span class="fw-semibold">${t.id}</span></td>
+                                <td>${formatDate(t.date)}</td>
+                                <td>${badgeType}</td>
+                                <td>${t.item}</td>
+                                <td><strong>${t.qty}</strong> KG</td>
+                                <td><span class="text-muted small">${t.user}</span></td>
+                            </tr>
+                        `);
+            });
+
+            renderChart(products);
+            updateNotifBadge(lowStockItems.length);
+            hideSpinner();
+          }, 400);
+        }
+
+        let chartInstance = null;
+
+        function renderChart(productList) {
+          const sorted = [...productList].sort((a, b) => a.stock - b.stock).slice(0, 10);
+          const labels = sorted.map((p) => p.code);
+          const inData = sorted.map((p) => Math.round(p.stock * (0.3 + Math.random() * 0.5)));
+          const outData = sorted.map((p) => Math.round(p.stock * (0.2 + Math.random() * 0.4)));
+
+          const ctx = document.getElementById("topItemsChart").getContext("2d");
+          if (chartInstance) chartInstance.destroy();
+          chartInstance = new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "Masuk",
+                  data: inData,
+                  backgroundColor: "rgba(5, 150, 105, 0.7)",
+                  borderColor: "#059669",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                },
+                {
+                  label: "Keluar",
+                  data: outData,
+                  backgroundColor: "rgba(200, 16, 46, 0.7)",
+                  borderColor: "#C8102E",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { beginAtZero: true, grid: { color: "rgba(0,0,0,0.04)" }, ticks: { font: { size: 11 } } },
+                x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+              },
+              borderRadius: 4,
+            },
+          });
+        }
+
+        function updateNotifBadge(count) {
+          const dot = $("#notifCount");
+          if (count > 0) {
+            dot.text(count).show();
+          } else {
+            dot.text("0").hide();
+          }
+        }
+
+        // ============================================================
+        //  5. CATEGORY CRUD
+        // ============================================================
+        let catCurrentPage = 1;
+        let catItemsPerPage = 10;
+        let filteredCategories = [];
+        let catSearchQuery = "";
+
+        function renderCategoryTable() {
+          let data = [...categories];
+          if (catSearchQuery.trim() !== "") {
+            const q = catSearchQuery.trim().toLowerCase();
+            data = data.filter((c) => c.name.toLowerCase().includes(q));
+          }
+          filteredCategories = data;
+
+          const totalItems = filteredCategories.length;
+          const totalPages = Math.ceil(totalItems / catItemsPerPage) || 1;
+          if (catCurrentPage > totalPages) catCurrentPage = totalPages;
+          const start = (catCurrentPage - 1) * catItemsPerPage;
+          const end = Math.min(start + catItemsPerPage, totalItems);
+          const pageItems = filteredCategories.slice(start, end);
+
+          $("#categoryCountInfo").text(totalItems + " item");
+
+          const tbody = $("#categoryTableBody");
+          tbody.empty();
+          if (pageItems.length === 0) {
+            tbody.html('<tr><td colspan="4" class="text-center text-muted py-4">Tidak ada kategori ditemukan.</td></tr>');
+          } else {
+            pageItems.forEach((c) => {
+              const count = getCategoryCount(c.name);
+              tbody.append(`
+                            <tr>
+                                <td>${c.id}</td>
+                                <td><strong>${c.name}</strong></td>
+                                <td><span class="badge bg-secondary">${count}</span></td>
+                                <td>
+                                    <button class="btn-action-sm btn-edit-category me-1" data-id="${c.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn-action-sm btn-delete-category" data-id="${c.id}" title="Hapus"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        `);
+            });
+          }
+
+          const startDisplay = totalItems === 0 ? 0 : start + 1;
+          const endDisplay = Math.min(end, totalItems);
+          $("#categoryPaginationInfo").text(`Menampilkan ${startDisplay}-${endDisplay} dari ${totalItems}`);
+
+          const pag = $("#categoryPaginationControls");
+          pag.empty();
+          pag.append(`<li class="page-item ${catCurrentPage <= 1 ? "disabled" : ""}"><a class="page-link" href="#" data-catpage="prev">«</a></li>`);
+          for (let i = 1; i <= totalPages; i++) {
+            pag.append(`<li class="page-item ${i === catCurrentPage ? "active" : ""}"><a class="page-link" href="#" data-catpage="${i}">${i}</a></li>`);
+          }
+          pag.append(`<li class="page-item ${catCurrentPage >= totalPages ? "disabled" : ""}"><a class="page-link" href="#" data-catpage="next">»</a></li>`);
+        }
+
+        function refreshCategoryView() {
+          renderCategoryTable();
+          // Update product category select options
+          populateCategorySelect();
+          // Update dashboard (karena jumlah produk per kategori berubah)
+          renderDashboard();
+        }
+
+        function populateCategorySelect() {
+          const select = $("#productCategory");
+          const currentVal = select.val();
+          select.empty();
+          select.append('<option value="">Pilih Kategori</option>');
+          categories.forEach((c) => {
+            select.append(`<option value="${c.name}">${c.name}</option>`);
+          });
+          if (currentVal && categories.some((c) => c.name === currentVal)) {
+            select.val(currentVal);
+          }
+        }
+
+        function openCategoryModal(categoryId) {
+          const modal = new bootstrap.Modal(document.getElementById("categoryModal"));
+          const form = $("#categoryForm");
+          form[0].reset();
+          form.removeClass("was-validated");
+          $("#editCategoryId").val("");
+          $("#categoryModalLabel").html('<i class="bi bi-tag me-2"></i>Tambah Kategori');
+
+          if (categoryId) {
+            const cat = categories.find((c) => c.id === categoryId);
+            if (!cat) return;
+            $("#categoryModalLabel").html('<i class="bi bi-pencil me-2"></i>Edit Kategori');
+            $("#categoryName").val(cat.name);
+            $("#editCategoryId").val(cat.id);
+          }
+          modal.show();
+        }
+
+        function saveCategory() {
+          const form = $("#categoryForm")[0];
+          if (!form.checkValidity()) {
+            form.classList.add("was-validated");
+            return;
+          }
+          const id = parseInt($("#editCategoryId").val()) || 0;
+          const name = $("#categoryName").val().trim();
+
+          // Cek duplikat (case insensitive)
+          const duplicate = categories.some((c) => c.name.toLowerCase() === name.toLowerCase() && c.id !== id);
+          if (duplicate) {
+            showToast('Nama kategori "' + name + '" sudah digunakan.', "danger");
+            return;
+          }
+
+          if (id === 0) {
+            // Tambah
+            const newCat = { id: generateCategoryId(), name: name };
+            categories.push(newCat);
+            showToast('Kategori "' + name + '" berhasil ditambahkan.', "success");
+          } else {
+            // Edit: update nama di kategori dan di produk yang menggunakan nama lama
+            const oldCat = categories.find((c) => c.id === id);
+            if (!oldCat) {
+              showToast("Kategori tidak ditemukan.", "danger");
+              return;
+            }
+            const oldName = oldCat.name;
+            oldCat.name = name;
+            // Update produk yang menggunakan kategori lama
+            products.forEach((p) => {
+              if (p.category === oldName) p.category = name;
+            });
+            showToast('Kategori "' + name + '" berhasil diperbarui.', "success");
+          }
+
+          bootstrap.Modal.getInstance(document.getElementById("categoryModal")).hide();
+          refreshCategoryView();
+        }
+
+        let deleteTargetId = null;
+        let deleteTargetType = ""; // 'category' or 'product'
+
+        function confirmDeleteCategory(categoryId) {
+          const cat = categories.find((c) => c.id === categoryId);
+          if (!cat) return;
+          const count = getCategoryCount(cat.name);
+          if (count > 0) {
+            showToast('Tidak dapat menghapus kategori "' + cat.name + '" karena masih digunakan oleh ' + count + " produk.", "danger");
+            return;
+          }
+          deleteTargetId = categoryId;
+          deleteTargetType = "category";
+          $("#deleteItemName").text(cat.name);
+          $("#deleteWarning").text("Kategori ini tidak digunakan oleh produk apapun, aman dihapus.");
+          const modal = new bootstrap.Modal(document.getElementById("deleteModal"));
+          modal.show();
+        }
+
+        function executeDelete() {
+          if (deleteTargetId === null) return;
+          if (deleteTargetType === "category") {
+            const idx = categories.findIndex((c) => c.id === deleteTargetId);
+            if (idx === -1) {
+              showToast("Kategori tidak ditemukan.", "danger");
+              return;
+            }
+            const name = categories[idx].name;
+            categories.splice(idx, 1);
+            showToast('Kategori "' + name + '" berhasil dihapus.', "success");
+          } else if (deleteTargetType === "product") {
+            const idx = products.findIndex((p) => p.id === deleteTargetId);
+            if (idx === -1) {
+              showToast("Produk tidak ditemukan.", "danger");
+              return;
+            }
+            const name = products[idx].name;
+            products.splice(idx, 1);
+            showToast('Produk "' + name + '" berhasil dihapus.', "success");
+          }
+          deleteTargetId = null;
+          deleteTargetType = "";
+          bootstrap.Modal.getInstance(document.getElementById("deleteModal")).hide();
+          refreshCategoryView();
+          // Jika produk dihapus, refresh product view juga
+          if ($("#view-products").is(":visible")) renderProductTable();
+          renderDashboard();
+        }
+
+        // ============================================================
+        //  6. PRODUCT CRUD (dengan kategori dinamis)
+        // ============================================================
+        let currentPage = 1;
+        let itemsPerPage = 10;
+        let filteredProducts = [];
+        let currentFilter = "all";
+        let searchQuery = "";
+
+        function renderProductTable() {
+          let data = [...products];
+          if (currentFilter !== "all") {
+            data = data.filter((p) => p.category === currentFilter);
+          }
+          if (searchQuery.trim() !== "") {
+            const q = searchQuery.trim().toLowerCase();
+            data = data.filter((p) => p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q));
+          }
+          filteredProducts = data;
+          const totalItems = filteredProducts.length;
+          const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
+          if (currentPage > totalPages) currentPage = totalPages;
+          const start = (currentPage - 1) * itemsPerPage;
+          const end = Math.min(start + itemsPerPage, totalItems);
+          const pageItems = filteredProducts.slice(start, end);
+
+          $("#productCountInfo").text(totalItems + " item");
+
+          const tbody = $("#productTableBody");
+          tbody.empty();
+          if (pageItems.length === 0) {
+            tbody.html('<tr><td colspan="8" class="text-center text-muted py-4">Tidak ada produk ditemukan.</td></tr>');
+          } else {
+            pageItems.forEach((p) => {
+              const status = getStockStatus(p.stock, p.minStock);
+              tbody.append(`
+                            <tr>
+                                <td><span class="fw-semibold">${p.code}</span></td>
+                                <td>${p.name}</td>
+                                <td><span class="badge bg-secondary">${p.category}</span></td>
+                                <td>${p.unit}</td>
+                                <td><span class="badge-stock ${status.class}">${p.stock}</span></td>
+                                <td>${formatCurrency(p.price)}</td>
+                                <td>${p.minStock}</td>
+                                <td>
+                                    <button class="btn-action-sm btn-edit-product me-1" data-id="${p.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn-action-sm btn-delete-product" data-id="${p.id}" title="Hapus"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        `);
+            });
+          }
+
+          const startDisplay = totalItems === 0 ? 0 : start + 1;
+          const endDisplay = Math.min(end, totalItems);
+          $("#paginationInfo").text(`Menampilkan ${startDisplay}-${endDisplay} dari ${totalItems}`);
+
+          const pag = $("#paginationControls");
+          pag.empty();
+          pag.append(`<li class="page-item ${currentPage <= 1 ? "disabled" : ""}"><a class="page-link" href="#" data-page="prev">«</a></li>`);
+          for (let i = 1; i <= totalPages; i++) {
+            pag.append(`<li class="page-item ${i === currentPage ? "active" : ""}"><a class="page-link" href="#" data-page="${i}">${i}</a></li>`);
+          }
+          pag.append(`<li class="page-item ${currentPage >= totalPages ? "disabled" : ""}"><a class="page-link" href="#" data-page="next">»</a></li>`);
+        }
+
+        function refreshProductView() {
+          renderProductTable();
+          // Update filter dropdown options
+          const cats = ["Semua", ...new Set(products.map((p) => p.category))];
+          const filterMenu = $("#filterCategoryList");
+          filterMenu.empty();
+          cats.forEach((cat) => {
+            const filterVal = cat === "Semua" ? "all" : cat;
+            const active = (cat === "Semua" && currentFilter === "all") || cat === currentFilter;
+            filterMenu.append(`<li><a class="dropdown-item ${active ? "active" : ""}" data-filter="${filterVal}">${cat}</a></li>`);
+          });
+          // Update category select options di modal produk
+          populateCategorySelect();
+          // Dashboard update
+          renderDashboard();
+        }
+
+        function openProductModal(productId) {
+          const modal = new bootstrap.Modal(document.getElementById("productModal"));
+          const form = $("#productForm");
+          form[0].reset();
+          form.removeClass("was-validated");
+          $("#editProductId").val("");
+          $("#productCurrentStock").val("0");
+          populateCategorySelect();
+
+          if (productId) {
+            const product = products.find((p) => p.id === productId);
+            if (!product) return;
+            $("#productModalLabel").html('<i class="bi bi-pencil me-2"></i>Edit Produk');
+            $("#productCode").val(product.code).prop("readonly", true);
+            $("#productName").val(product.name);
+            $("#productCategory").val(product.category);
+            $("#productUnit").val(product.unit);
+            $("#productPrice").val(product.price);
+            $("#productMinStock").val(product.minStock);
+            $("#productCurrentStock").val(product.stock);
+            $("#editProductId").val(product.id);
+          } else {
+            $("#productModalLabel").html('<i class="bi bi-plus-circle me-2"></i>Tambah Produk');
+            $("#productCode").val(generateProductCode()).prop("readonly", false);
+            $("#productName").val("");
+            $("#productCategory").val("");
+            $("#productUnit").val("");
+            $("#productPrice").val("");
+            $("#productMinStock").val("");
+            $("#productCurrentStock").val("0");
+            $("#editProductId").val("");
+          }
+          modal.show();
+        }
+
+        function saveProduct() {
+          const form = $("#productForm")[0];
+          if (!form.checkValidity()) {
+            form.classList.add("was-validated");
+            return;
+          }
+          const id = parseInt($("#editProductId").val()) || 0;
+          const code = $("#productCode").val().trim();
+          const name = $("#productName").val().trim();
+          const category = $("#productCategory").val();
+          const unit = $("#productUnit").val();
+          const price = parseFloat($("#productPrice").val()) || 0;
+          const minStock = parseInt($("#productMinStock").val()) || 0;
+
+          if (!category) {
+            showToast("Pilih kategori yang valid.", "danger");
+            return;
+          }
+
+          const duplicate = products.some((p) => p.code === code && p.id !== id);
+          if (duplicate) {
+            showToast('Kode barang "' + code + '" sudah digunakan.', "danger");
+            return;
+          }
+
+          if (id === 0) {
+            const newProduct = {
+              id: generateProductId(),
+              code: code,
+              name: name,
+              category: category,
+              unit: unit,
+              stock: 0,
+              minStock: minStock,
+              price: price,
+            };
+            products.push(newProduct);
+            showToast('Produk "' + name + '" berhasil ditambahkan.', "success");
+          } else {
+            const idx = products.findIndex((p) => p.id === id);
+            if (idx === -1) {
+              showToast("Produk tidak ditemukan.", "danger");
+              return;
+            }
+            products[idx].code = code;
+            products[idx].name = name;
+            products[idx].category = category;
+            products[idx].unit = unit;
+            products[idx].price = price;
+            products[idx].minStock = minStock;
+            showToast('Produk "' + name + '" berhasil diperbarui.', "success");
+          }
+
+          bootstrap.Modal.getInstance(document.getElementById("productModal")).hide();
+          refreshProductView();
+        }
+
+        function confirmDeleteProduct(productId) {
+          const product = products.find((p) => p.id === productId);
+          if (!product) return;
+          deleteTargetId = productId;
+          deleteTargetType = "product";
+          $("#deleteItemName").text(product.name);
+          $("#deleteWarning").text("Produk ini akan dihapus secara permanen.");
+          const modal = new bootstrap.Modal(document.getElementById("deleteModal"));
+          modal.show();
+        }
+
+        // ============================================================
+        //  7. NAVIGATION
+        // ============================================================
+        function navigateTo(page) {
+          $('[id^="view-"]').addClass("d-none");
+          const target = $("#view-" + page);
+          if (target.length) target.removeClass("d-none");
+          else {
+            $("#view-dashboard").removeClass("d-none");
+            page = "dashboard";
+          }
+
+          $(".sidebar-menu .nav-link").removeClass("active");
+          $('.sidebar-menu .nav-link[data-page="' + page + '"]').addClass("active");
+
+          const titles = {
+            dashboard: { title: "Dashboard", sub: "Ringkasan stok dan aktivitas hari ini" },
+            products: { title: "Manajemen Produk", sub: "Kelola data produk" },
+            categories: { title: "Manajemen Kategori", sub: "Kelola kategori produk" },
+            suppliers: { title: "Pemasok", sub: "Kelola data pemasok" },
+            "stock-in": { title: "Barang Masuk", sub: "Catat penerimaan barang" },
+            "stock-out": { title: "Barang Keluar", sub: "Catat pengeluaran barang" },
+            reports: { title: "Laporan Mutasi", sub: "Riwayat pergerakan stok" },
+            "stock-report": { title: "Rekap Stok", sub: "Laporan stok terkini" },
+            users: { title: "Manajemen Pengguna", sub: "Kelola akun & hak akses" },
+            settings: { title: "Pengaturan", sub: "Konfigurasi sistem" },
+          };
+          const info = titles[page] || titles.dashboard;
+          $("#pageTitle").text(info.title);
+          $("#pageSubtitle").text(info.sub);
+
+          if (page === "dashboard") renderDashboard();
+          else if (page === "products") refreshProductView();
+          else if (page === "categories") refreshCategoryView();
+
+          if ($(window).width() < 992) $("#sidebar").removeClass("show");
+        }
+
+        // ============================================================
+        //  8. SIMULASI STOCK
+        // ============================================================
+        function simulateStockIn() {
+          const target = products.find((p) => p.id === 1);
+          if (target) {
+            target.stock += 5;
+            showToast("✅ " + target.name + " +5 KG (stok sekarang " + target.stock + " KG)", "success");
+            renderDashboard();
+            if ($("#view-products").is(":visible")) refreshProductView();
+          }
+        }
+
+        function simulateStockOut() {
+          const target = products.find((p) => p.id === 2);
+          if (target) {
+            if (target.stock < 2) {
+              showToast("❌ Gagal! Stok " + target.name + " tidak mencukupi (Sisa: " + target.stock + " KG)", "danger");
+              return;
+            }
+            target.stock -= 2;
+            showToast("✅ " + target.name + " -2 KG (stok sekarang " + target.stock + " KG)", "success");
+            renderDashboard();
+            if ($("#view-products").is(":visible")) refreshProductView();
+          }
+        }
+
+        // ============================================================
+        //  9. EVENT BINDINGS
+        // ============================================================
+        // Sidebar toggle
+        $("#sidebarToggle").on("click", function () {
+          $("#sidebar").toggleClass("show");
+        });
+
+        // Sidebar nav
+        $(".sidebar-menu .nav-link[data-page]").on("click", function (e) {
+          e.preventDefault();
+          const page = $(this).data("page");
+          if (page) navigateTo(page);
+        });
+
+        // Logout
+        $("#logoutBtn").on("click", function (e) {
+          e.preventDefault();
+          showToast("🔒 Anda telah keluar dari sistem.", "info");
+        });
+
+        // Notification bell
+        $("#notificationBell").on("click", function () {
+          const count = $("#notifCount").text();
+          if (count > 0) {
+            showToast("🔔 Terdapat " + count + " item dengan stok menipis!", "danger");
+          } else {
+            showToast("✅ Semua stok dalam kondisi aman.", "success");
+          }
+        });
+
+        // Simulate buttons
+        $("#simulateStockIn").on("click", simulateStockIn);
+        $("#simulateStockOut").on("click", simulateStockOut);
+
+        // ---- Product events ----
+        $("#btnAddProduct").on("click", function () {
+          openProductModal(null);
+        });
+        $("#saveProductBtn").on("click", saveProduct);
+        $("#productTableBody")
+          .on("click", ".btn-edit-product", function () {
+            const id = parseInt($(this).data("id"));
+            openProductModal(id);
+          })
+          .on("click", ".btn-delete-product", function () {
+            const id = parseInt($(this).data("id"));
+            confirmDeleteProduct(id);
+          });
+        $("#searchProduct").on("input", function () {
+          searchQuery = $(this).val();
+          currentPage = 1;
+          renderProductTable();
+        });
+        $("#btnClearSearch").on("click", function () {
+          $("#searchProduct").val("");
+          searchQuery = "";
+          currentPage = 1;
+          renderProductTable();
+        });
+        $("#filterCategoryList").on("click", "a", function (e) {
+          e.preventDefault();
+          const filter = $(this).data("filter");
+          currentFilter = filter;
+          currentPage = 1;
+          $("#filterCategoryList .dropdown-item").removeClass("active");
+          $(this).addClass("active");
+          const label = $(this).text();
+          $("#filterDropdown").html('<i class="bi bi-filter me-1"></i> ' + label);
+          renderProductTable();
+        });
+        $("#paginationControls").on("click", "a.page-link", function (e) {
+          e.preventDefault();
+          const page = $(this).data("page");
+          if (page === "prev") {
+            if (currentPage > 1) currentPage--;
+          } else if (page === "next") {
+            const total = Math.ceil(filteredProducts.length / itemsPerPage);
+            if (currentPage < total) currentPage++;
+          } else {
+            currentPage = parseInt(page);
+          }
+          renderProductTable();
+        });
+        $("#productModal").on("hidden.bs.modal", function () {
+          $("#productForm").removeClass("was-validated");
+          $("#productCode").prop("readonly", false);
+        });
+
+        // ---- Category events ----
+        $("#btnAddCategory").on("click", function () {
+          openCategoryModal(null);
+        });
+        $("#saveCategoryBtn").on("click", saveCategory);
+        $("#categoryTableBody")
+          .on("click", ".btn-edit-category", function () {
+            const id = parseInt($(this).data("id"));
+            openCategoryModal(id);
+          })
+          .on("click", ".btn-delete-category", function () {
+            const id = parseInt($(this).data("id"));
+            confirmDeleteCategory(id);
+          });
+        $("#searchCategory").on("input", function () {
+          catSearchQuery = $(this).val();
+          catCurrentPage = 1;
+          renderCategoryTable();
+        });
+        $("#btnClearCategorySearch").on("click", function () {
+          $("#searchCategory").val("");
+          catSearchQuery = "";
+          catCurrentPage = 1;
+          renderCategoryTable();
+        });
+        $("#categoryPaginationControls").on("click", "a.page-link", function (e) {
+          e.preventDefault();
+          const page = $(this).data("catpage");
+          if (page === "prev") {
+            if (catCurrentPage > 1) catCurrentPage--;
+          } else if (page === "next") {
+            const total = Math.ceil(filteredCategories.length / catItemsPerPage);
+            if (catCurrentPage < total) catCurrentPage++;
+          } else {
+            catCurrentPage = parseInt(page);
+          }
+          renderCategoryTable();
+        });
+        $("#categoryModal").on("hidden.bs.modal", function () {
+          $("#categoryForm").removeClass("was-validated");
+        });
+
+        // ---- Delete confirmation ----
+        $("#confirmDeleteBtn").on("click", executeDelete);
+
+        // ============================================================
+        //  10. INIT
+        // ============================================================
+        navigateTo("dashboard");
+
+        // Auto-refresh
+        setInterval(function () {
+          if ($("#view-dashboard").is(":visible")) renderDashboard();
+          if ($("#view-products").is(":visible")) refreshProductView();
+          if ($("#view-categories").is(":visible")) refreshCategoryView();
+        }, 60000);
+
+        let resizeTimer;
+        $(window).on("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            if (chartInstance) chartInstance.resize();
+          }, 200);
+        });
+
+        setTimeout(function () {
+          showToast("👋 Selamat datang di IMS Indoguna! Sistem siap digunakan.", "success");
+        }, 800);
+      }); // end doc ready
+    </script>
+  </body>
+</html>
